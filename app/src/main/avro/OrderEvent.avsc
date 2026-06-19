@@ -1,0 +1,42 @@
+{
+  "type": "record",
+  "name": "OrderEvent",
+  "namespace": "net.rafaelinfante.eventstreaming.avro",
+  "doc": "A single domain event in the life of an order. Appended to the orders.events log, which is the source of truth. New event types extend OrderEventType and add nullable, defaulted fields so the schema stays backward compatible.",
+  "fields": [
+    { "name": "eventId", "type": "string", "doc": "Unique id of this event, used for idempotent consumption." },
+    { "name": "orderId", "type": "string", "doc": "Aggregate id; also the partition key, so one order's events stay ordered." },
+    {
+      "name": "type",
+      "type": {
+        "type": "enum",
+        "name": "OrderEventType",
+        "symbols": ["PLACED", "PAID", "SHIPPED", "CANCELLED"]
+      }
+    },
+    { "name": "version", "type": "int", "doc": "Aggregate version produced by this event; used for optimistic concurrency and idempotent replay." },
+    { "name": "occurredAt", "type": "long", "doc": "Event time in epoch milliseconds." },
+
+    { "name": "customerId", "type": ["null", "string"], "default": null, "doc": "PLACED only." },
+    {
+      "name": "lines",
+      "type": ["null", {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderLine",
+          "fields": [
+            { "name": "productId", "type": "string" },
+            { "name": "quantity", "type": "int" },
+            { "name": "unitPriceMinor", "type": "long", "doc": "Unit price in the currency's minor units (e.g. cents)." }
+          ]
+        }
+      }],
+      "default": null,
+      "doc": "PLACED only."
+    },
+    { "name": "amountMinor", "type": ["null", "long"], "default": null, "doc": "PAID only; amount in minor units." },
+    { "name": "carrier", "type": ["null", "string"], "default": null, "doc": "SHIPPED only." },
+    { "name": "reason", "type": ["null", "string"], "default": null, "doc": "CANCELLED only." }
+  ]
+}

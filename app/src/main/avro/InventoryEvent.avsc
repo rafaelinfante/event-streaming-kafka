@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "InventoryEvent",
+  "namespace": "net.rafaelinfante.eventstreaming.avro",
+  "doc": "Outcome of the inventory reaction to a placed order. Emitted to inventory.events.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "orderId", "type": "string" },
+    {
+      "name": "type",
+      "type": {
+        "type": "enum",
+        "name": "InventoryEventType",
+        "symbols": ["RESERVED", "REJECTED"]
+      }
+    },
+    { "name": "reason", "type": ["null", "string"], "default": null, "doc": "Set when REJECTED (unknown product, insufficient stock)." },
+    { "name": "occurredAt", "type": "long" }
+  ]
+}

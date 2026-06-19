@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "Product",
+  "namespace": "net.rafaelinfante.eventstreaming.avro",
+  "doc": "Current state of a catalog product. Published to the compacted products topic and read back as a KTable to enrich order lines (the catalog domain reused from the legacy-to-modern-refactor project).",
+  "fields": [
+    { "name": "productId", "type": "string" },
+    { "name": "name", "type": "string" },
+    { "name": "category", "type": "string" },
+    { "name": "unitPriceMinor", "type": "long", "doc": "List price in minor units." },
+    { "name": "updatedAt", "type": "long", "doc": "Epoch milliseconds." }
+  ]
+}

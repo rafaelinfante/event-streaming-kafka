@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: event-streaming-simulator
+  main:
+    web-application-type: none
+
+simulator:
+  base-url: ${SIMULATOR_BASE_URL:http://localhost:8080}
+  orders-per-second: ${SIMULATOR_ORDERS_PER_SECOND:4}
+  poison-rate: ${SIMULATOR_POISON_RATE:0.06}
+  enabled: ${SIMULATOR_ENABLED:true}
+
+logging:
+  level:
+    net.rafaelinfante.eventstreaming.simulator: INFO

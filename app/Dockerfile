@@ -7,7 +7,7 @@ COPY simulator/pom.xml simulator/pom.xml
 COPY app/src app/src
 RUN mvn -B -pl app -am -DskipTests clean package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/app
